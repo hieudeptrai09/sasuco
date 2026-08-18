@@ -1,26 +1,38 @@
+/* Thứ tự layer phải khai báo TRƯỚC @import để Tailwind utilities thắng được style của antd.
+   antd (qua <StyleProvider layer>) ghi vào @layer antd — layer thấp nhất. */
+@layer antd, theme, base, components, utilities;
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-geist-sans), -apple-system, "Segoe UI", Roboto, Arial,
+    sans-serif;
+}
+
+/* Thanh cuộn mảnh cho vùng nội dung dài */
+.sasuco-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.sasuco-scroll::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 0.18);
+  border-radius: 999px;
+}
+
+/* Ẩn mũi tên spin của input số khi in ấn/xuất */
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
